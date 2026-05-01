@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GestureOS — Гарын Дохионы Систем</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:ital,wght@0,300;0,400;0,500;1,300&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <div class="bg-fx">
+    <div class="orb orb1"></div>
+    <div class="orb orb2"></div>
+    <div class="orb orb3"></div>
+    <div class="grid-overlay"></div>
+  </div>
+
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-icon">◈</span>
+      <span class="brand-name">GestureOS</span>
+    </div>
+    <nav class="nav">
+      <button class="nav-btn active" data-page="home"><span class="ni">⌂</span> Нүүр</button>
+      <button class="nav-btn" data-page="detect"><span class="ni">◎</span> Ухаалаг Гэр</button>
+      <button class="nav-btn" data-page="game"><span class="ni">⬡</span> Тоглоомууд</button>
+    </nav>
+    <div class="statusbar">
+      <span class="pulse-dot" id="sysPulse"></span>
+      <span class="mono" id="sysStatus">STANDBY</span>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- ═══ HOME ═══ -->
+    <section id="home-page" class="page active">
+      <div class="hero">
+        <div class="hero-eyebrow">MEDIAPIPE · GESTURE CONTROL · v2.0</div>
+        <h1 class="hero-title">Гараараа<br><em>дэлхийг</em><br>удирда</h1>
+        <p class="hero-sub">Камераар гарын байрлалыг таньж, гэрийн ухаалаг системийг удирдана.<br>Дохиогоор тоглоом тогло, орчноо хянах.</p>
+        <div class="hero-btns">
+          <button class="btn-hero" onclick="navTo('detect')">Ухаалаг гэр нээх →</button>
+          <button class="btn-ghost-lg" onclick="navTo('game')">Тоглоомууд →</button>
+        </div>
+      </div>
+
+      <div class="feat-grid">
+        <div class="feat-card" onclick="navTo('detect')">
+          <div class="feat-ico">🏠</div>
+          <h3>Ухаалаг Гэр</h3>
+          <p>Гэрэл, дулаан, хөгжим, хаалга — бүгдийг дохиогоор удирда</p>
+          <span class="feat-link">Нэвтрэх →</span>
+        </div>
+        <div class="feat-card" onclick="navTo('game')">
+          <div class="feat-ico">🎮</div>
+          <h3>4 Тоглоом</h3>
+          <p>Catch · Dodge · Paint · Memory — гарын дохиогоор тогло</p>
+          <span class="feat-link">Тоглох →</span>
+        </div>
+        <div class="feat-card no-hover">
+          <div class="feat-ico">✋</div>
+          <h3>21 Landmark</h3>
+          <p>MediaPipe ашиглан гарын 21 оноог бодит цагт илрүүлнэ</p>
+          <span class="feat-link">◈ Core Tech</span>
+        </div>
+      </div>
+
+      <div class="gestures-section">
+        <h2 class="sec-title">Дохионы Гарын Авлага</h2>
+        <div class="gest-grid">
+          <div class="gest-card"><div class="gest-emoji">☝️</div><div class="gest-name">Нэг хуруу</div><div class="gest-action">Гэрэл асаах/унтраах</div></div>
+          <div class="gest-card"><div class="gest-emoji">✌️</div><div class="gest-name">Хоёр хуруу</div><div class="gest-action">Дулааны тохиргоо</div></div>
+          <div class="gest-card"><div class="gest-emoji">🤟</div><div class="gest-name">Гурван хуруу</div><div class="gest-action">Хөгжим тоглуулах</div></div>
+          <div class="gest-card"><div class="gest-emoji">🖐️</div><div class="gest-name">Нээлттэй гар</div><div class="gest-action">Бүгдийг унтраах</div></div>
+          <div class="gest-card"><div class="gest-emoji">🤌</div><div class="gest-name">Pinch</div><div class="gest-action">Хаалга нээх/хаах</div></div>
+          <div class="gest-card"><div class="gest-emoji">👊</div><div class="gest-name">Нударга</div><div class="gest-action">Аюулын дохио</div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ SMART HOME ═══ -->
+    <section id="detect-page" class="page">
+      <div class="detect-layout">
+        <div class="cam-col">
+          <div class="card">
+            <div class="card-hd">
+              <h2>Камер — Дохио Таних</h2>
+              <div class="ctrl-row">
+                <button id="startCameraBtn" class="btn-primary">▶ Камер асаах</button>
+                <button id="stopCameraBtn" class="btn-ghost">■ Зогсоох</button>
+              </div>
+            </div>
+            <div class="stage-wrap">
+              <video id="camera" autoplay playsinline muted></video>
+              <canvas id="overlay"></canvas>
+              <div class="cam-hud">
+                <div class="hc tl"></div><div class="hc tr"></div>
+                <div class="hc bl"></div><div class="hc br"></div>
+                <div class="scan"></div>
+              </div>
+            </div>
+            <div class="stat-pills">
+              <div class="pill"><span class="pl">Camera</span><span id="cameraStatus" class="pv">Унтарсан</span></div>
+              <div class="pill"><span class="pl">Гар</span><span id="handStatus" class="pv">Илрээгүй</span></div>
+              <div class="pill"><span class="pl">Дохио</span><span id="gestureStatus" class="pv hi">—</span></div>
+              <div class="pill"><span class="pl">X</span><span id="xStatus" class="pv mono">—</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="home-col">
+          <h2 class="col-title">Ухаалаг Гэрийн Хяналт</h2>
+
+          <div class="room-card" id="rc-light">
+            <div class="rc-hd">
+              <span class="rc-ico">💡</span>
+              <div class="rc-info"><div class="rc-name">Гэрэл</div><div class="rc-hint">☝️ нэг хуруу</div></div>
+              <div class="toggle" id="tog-light" onclick="togDevice('light',this)"><div class="tknob"></div></div>
+            </div>
+            <div class="rc-body">
+              <div class="bar-row"><span>Гэрэлтэлт</span><div class="pbar"><div class="pfill" id="brightBar" style="width:70%"></div></div><span class="mono" id="brightVal">70%</span></div>
+              <div class="bulb-row">
+                <div class="bulb on" id="b0" onclick="togBulb(0)">Угалзан</div>
+                <div class="bulb" id="b1" onclick="togBulb(1)">Унтлага</div>
+                <div class="bulb" id="b2" onclick="togBulb(2)">Гал тогоо</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="room-card" id="rc-temp">
+            <div class="rc-hd">
+              <span class="rc-ico">🌡️</span>
+              <div class="rc-info"><div class="rc-name">Дулаан</div><div class="rc-hint">✌️ хоёр хуруу</div></div>
+              <div class="toggle on" id="tog-temp" onclick="togDevice('temp',this)"><div class="tknob"></div></div>
+            </div>
+            <div class="rc-body">
+              <div class="temp-row">
+                <div class="temp-big" id="tempVal">22°C</div>
+                <div class="temp-btns"><button onclick="adjTemp(-1)">−</button><button onclick="adjTemp(1)">+</button></div>
+              </div>
+              <div class="mode-row">
+                <button class="mdbtn on" onclick="setMode(this)">🌬️ Сэрүүн</button>
+                <button class="mdbtn" onclick="setMode(this)">🌡️ Дулаан</button>
+                <button class="mdbtn" onclick="setMode(this)">⚡ Авто</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="room-card" id="rc-music">
+            <div class="rc-hd">
+              <span class="rc-ico">🎵</span>
+              <div class="rc-info"><div class="rc-name">Хөгжим</div><div class="rc-hint">🤟 гурван хуруу</div></div>
+              <div class="toggle" id="tog-music" onclick="togDevice('music',this)"><div class="tknob"></div></div>
+            </div>
+            <div class="rc-body">
+              <div class="player-row">
+                <div class="track-art">♪</div>
+                <div class="track-info"><div class="track-name" id="trackName">Mongolian Folk Mix</div><div class="track-artist">GestureOS Radio</div></div>
+                <div class="player-ctrl">
+                  <button onclick="prevTrack()">⏮</button>
+                  <button class="play-btn" id="playBtn" onclick="togPlay()">▶</button>
+                  <button onclick="nextTrack()">⏭</button>
+                </div>
+              </div>
+              <div class="bar-row"><span>🔊</span><div class="pbar"><div class="pfill" id="volBar" style="width:60%"></div></div><span class="mono" id="volVal">60%</span></div>
+            </div>
+          </div>
+
+          <div class="room-card" id="rc-door">
+            <div class="rc-hd">
+              <span class="rc-ico">🚪</span>
+              <div class="rc-info"><div class="rc-name">Хаалга & Аюулгүй</div><div class="rc-hint">🤌 pinch</div></div>
+              <div class="door-badge" id="doorBadge">ХААЛТТАЙ</div>
+            </div>
+            <div class="rc-body">
+              <div class="door-row">
+                <button class="door-btn" onclick="togDoor()"><span id="dIco">🔒</span><span id="dTxt">Нээх</span></button>
+                <div class="sec-info">
+                  <div class="si-row"><span>Хамгаалалт</span><span class="sec-on">Идэвхтэй ✓</span></div>
+                  <div class="si-row"><span>Сүүлийн нэвтрэлт</span><span class="mono">14:32</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ GAMES ═══ -->
+    <section id="game-page" class="page">
+      <div class="games-hd">
+        <h2>Тоглоомууд</h2>
+        <p>Гарын дохиогоор тоглох — долоовор хурууны байрлалаар хянана</p>
+      </div>
+      <div class="game-tabs">
+        <button class="gtab active" data-game="catch" onclick="selGame('catch',this)"><span>🎯</span> Catch</button>
+        <button class="gtab" data-game="dodge" onclick="selGame('dodge',this)"><span>⚡</span> Dodge</button>
+        <button class="gtab" data-game="paint" onclick="selGame('paint',this)"><span>🎨</span> Paint</button>
+        <button class="gtab" data-game="memory" onclick="selGame('memory',this)"><span>🧠</span> Memory</button>
+      </div>
+
+      <div class="game-arena">
+        <div class="game-main">
+          <div class="game-topbar">
+            <div class="game-title-area">
+              <span id="gName">🎯 Catch</span>
+              <span class="game-desc" id="gDesc">Ногоон бөмбөг барь, улаанаас зайл</span>
+            </div>
+            <div class="ctrl-row">
+              <button id="startGameBtn" class="btn-primary">▶ Start</button>
+              <button id="stopGameBtn" class="btn-ghost">■ Stop</button>
+              <button id="restartGameBtn" class="btn-ghost">↺ Restart</button>
+            </div>
+          </div>
+          <div class="game-layout">
+            <div class="cam-mini">
+              <video id="gameCamera" autoplay playsinline muted></video>
+              <canvas id="gameOverlay"></canvas>
+              <div class="cam-hud sm">
+                <div class="hc tl"></div><div class="hc tr"></div>
+                <div class="hc bl"></div><div class="hc br"></div>
+              </div>
+            </div>
+            <canvas id="gameCanvas" width="900" height="520"></canvas>
+          </div>
+        </div>
+
+        <div class="game-side">
+          <div class="score-panel">
+            <div class="sc-item"><div class="sc-lbl">Оноо</div><div class="sc-val" id="scoreValue">0</div></div>
+            <div class="sc-item"><div class="sc-lbl">Амь</div><div class="sc-val red" id="livesValue">3</div></div>
+            <div class="sc-item"><div class="sc-lbl">Түвшин</div><div class="sc-val cyan" id="levelValue">1</div></div>
+          </div>
+          <div class="state-panel">
+            <span class="state-lbl">Төлөв</span>
+            <span class="state-val" id="gameState">Idle</span>
+          </div>
+          <div class="hs-panel">
+            <div class="hs-title">🏆 Дээд оноо</div>
+            <div class="hs-row"><span>🎯 Catch</span><span id="hsCatch" class="mono">0</span></div>
+            <div class="hs-row"><span>⚡ Dodge</span><span id="hsDodge" class="mono">0</span></div>
+            <div class="hs-row"><span>🎨 Paint</span><span id="hsPaint" class="mono">0</span></div>
+            <div class="hs-row"><span>🧠 Memory</span><span id="hsMemory" class="mono">0</span></div>
+          </div>
+          <div class="howto-panel">
+            <div class="ht-title">Хэрхэн тоглох</div>
+            <ul id="howtoList">
+              <li>Долоовор хурууг зүүн/баруун хөдөлгө</li>
+              <li>Ногоон бөмбөг барь → оноо</li>
+              <li>Улаан бөмбөгөөс зайл</li>
+              <li>Алдах бүрт амь хасагдана</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="./app.js"></script>
+  <script>
+    // Navigation
+    function navTo(p){
+      document.querySelectorAll('.nav-btn').forEach(b=>b.classList.toggle('active',b.dataset.page===p));
+      document.querySelectorAll('.page').forEach(pg=>pg.classList.toggle('active',pg.id===p+'-page'));
+    }
+    document.querySelectorAll('.nav-btn').forEach(b=>b.addEventListener('click',()=>navTo(b.dataset.page)));
+
+    // Smart home
+    function togDevice(t,el){el.classList.toggle('on');}
+    let bulbs=[true,false,false];
+    function togBulb(i){bulbs[i]=!bulbs[i];document.getElementById('b'+i).classList.toggle('on',bulbs[i]);}
+    let tc=22;
+    function adjTemp(d){tc=Math.max(16,Math.min(30,tc+d));document.getElementById('tempVal').textContent=tc+'°C';}
+    function setMode(el){document.querySelectorAll('.mdbtn').forEach(b=>b.classList.remove('on'));el.classList.add('on');}
+    let tracks=['Mongolian Folk Mix','Хот Дунд Шөнө','Стэпийн Сэвшээ','Digital Ger'],ti=0,pl=false;
+    function togPlay(){pl=!pl;document.getElementById('playBtn').textContent=pl?'⏸':'▶';}
+    function nextTrack(){ti=(ti+1)%tracks.length;document.getElementById('trackName').textContent=tracks[ti];}
+    function prevTrack(){ti=(ti-1+tracks.length)%tracks.length;document.getElementById('trackName').textContent=tracks[ti];}
+    let dOpen=false;
+    function togDoor(){dOpen=!dOpen;const b=document.getElementById('doorBadge');b.textContent=dOpen?'НЭЭЛТТЭЙ':'ХААЛТТАЙ';b.style.color=dOpen?'var(--g)':'var(--r)';document.getElementById('dIco').textContent=dOpen?'🔓':'🔒';document.getElementById('dTxt').textContent=dOpen?'Хаах':'Нээх';}
+
+    // Game selection
+    const gDesc={catch:'Ногоон бөмбөг барь, улаанаас зайл',dodge:'Буудаж буй бөмбөгнөөс зайл',paint:'Хурууны замаар өнгийн зурвас зур',memory:'Гарч ирсэн дарааллыг санаж давт'};
+    const gHow={
+      catch:['Долоовор хурууг зүүн/баруун хөдөлгө','Ногоон бөмбөг барь → оноо нэмэгдэнэ','Улаан бөмбөгөөс зайл → амь хасагдана','Хурдлах тусам оноо 2x нэмэгдэнэ'],
+      dodge:['Гарын X байрлалаар хөдөл','Буудаж буй бөмбөгнөөс зайл','Цаг хэмжигч дуустал амьд үлд','Хурдлах тусам оноо нэмэгдэнэ'],
+      paint:['Хурууны байрлалаар зур','Ялгаатай өнгийн бөмбөг барина','Оноо = зурсан шугамын урт','Canvas дүүрэхэд шинэ түвшин'],
+      memory:['Дарааллыг анхааралтай харна','Гараараа дарааллыг байрлалаар давт','Зөв хийх бүрт урт болно','Алдвал тоглоом дуусна']
+    };
+    function selGame(n,btn){
+      document.querySelectorAll('.gtab').forEach(b=>b.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById('gName').textContent={catch:'🎯 Catch',dodge:'⚡ Dodge',paint:'🎨 Paint',memory:'🧠 Memory'}[n];
+      document.getElementById('gDesc').textContent=gDesc[n];
+      document.getElementById('howtoList').innerHTML=gHow[n].map(t=>`<li>${t}</li>`).join('');
+      if(window.gameEngine)window.gameEngine.switchGame(n);
+    }
+  </script>
+</body>
+</html>
